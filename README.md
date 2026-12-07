@@ -1,6 +1,18 @@
 # Residential energy use and heating adoption
 
-This project estimates five outcomes for residential areas from building geometry, construction era, heating systems, climate, and demographic characteristics.
+**Estimate residential energy use and heating adoption from building and area characteristics.**
+
+[Run the notebook](#run-the-notebook) · [Prediction file](#included-predictions) · [Evaluation](#main-results)
+
+## Workflow
+
+The notebook predicts baseline outcomes with Ridge regression, then uses XGBoost and a shared neural network to model corrections. It writes one row per test observation with gas use, electricity use, gas energy intensity, clean-building share, and electric-heating adoption.
+
+## Example walkthrough
+
+Use `QUICK_RUN = True` for a first pass. The notebook uses 1,600 training rows and writes predictions for 300 test rows. Open `outputs/predictions.csv` to check the IDs and five target columns before trying the full configuration.
+
+## Targets and model
 
 | Prediction | Unit |
 | --- | --- |
